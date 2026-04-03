@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>pyhabits — terminal habit tracker</title>
+        <meta
+            name="description"
+            content="Light, Python-based terminal app for tracking your habits. It takes less than 30 seconds to log your day."
+        />
+        <meta property="og:title" content="pyhabits — terminal habit tracker" />
+        <meta
+            property="og:description"
+            content="Light, Python-based terminal app for tracking your habits. It takes less than 30 seconds to log your day."
+        />
+        <link rel="icon" type="image/x-icon" href="favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <!-- PIXEL CORNER DECORATIONS -->
+        <!--<div class="pixel-corner pixel-corner--tl">
+            <svg
+                width="72"
+                height="72"
+                viewBox="0 0 72 72"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect
+                    x="0"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.75"
+                />
+                <rect
+                    x="24"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="48"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="24"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="48"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+            </svg>
+        </div>
+        <div class="pixel-corner pixel-corner--tr">
+            <svg
+                width="72"
+                height="72"
+                viewBox="0 0 72 72"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect
+                    x="0"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.75"
+                />
+                <rect
+                    x="24"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="48"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="24"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="48"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+            </svg>
+        </div>
+        <div class="pixel-corner pixel-corner--bl">
+            <svg
+                width="72"
+                height="72"
+                viewBox="0 0 72 72"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect
+                    x="0"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.75"
+                />
+                <rect
+                    x="24"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="48"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="24"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="48"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+            </svg>
+        </div>
+        <div class="pixel-corner pixel-corner--br">
+            <svg
+                width="72"
+                height="72"
+                viewBox="0 0 72 72"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect
+                    x="0"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.75"
+                />
+                <rect
+                    x="24"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="48"
+                    y="0"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.35"
+                />
+                <rect
+                    x="24"
+                    y="24"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+                <rect
+                    x="0"
+                    y="48"
+                    width="20"
+                    height="20"
+                    fill="var(--pixel-color)"
+                    opacity="0.15"
+                />
+            </svg>
+        </div>-->
+
+        <!-- NAV -->
+        <nav id="navbar">
+            <a href="#" class="nav-logo">pyhabits</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#install">Install</a></li>
+            </ul>
+            <a
+                href="https://github.com/annaozola/pyhabits"
+                target="_blank"
+                class="nav-cta"
+                >git clone on GitHub</a
+            >
+        </nav>
+
+        <!-- HERO -->
+        <div class="hero">
+            <p class="hero-label">· terminal habit tracker ·</p>
+            <h1 class="hero-title">pyhabits</h1>
+            <p class="hero-sub">
+                A light, Python-based terminal app for tracking your habits. It
+                takes <strong>less than 30 seconds</strong> to log your day.
+            </p>
+            <div class="hero-actions">
+                <a
+                    href="https://github.com/annaozola/pyhabits"
+                    target="_blank"
+                    class="btn-primary"
+                >
+                    Get it on GitHub
+                </a>
+                <a href="#features" class="btn-secondary">See features</a>
+            </div>
+
+            <!-- TERMINAL -->
+            <div class="terminal-wrap">
+                <div class="terminal">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="terminal-title">
+                            pyhabits.py — PowerShell
+                        </div>
+                    </div>
+                    <div class="terminal-body">
+                        <div>
+                            <span class="t-prompt"
+                                >PS C:\Users\Anna\pyhabits&gt; </span
+                            ><span class="t-cmd">.\pyhabits.py</span>
+                        </div>
+                        <span class="t-blank"></span>
+                        <div>
+                            <span class="t-header-bar"
+                                >.... &nbsp; pyhabits &nbsp; ....</span
+                            >
+                        </div>
+                        <div>
+                            <span class="t-header-sub"
+                                >terminal habit tracker &nbsp; · &nbsp; <span id="current-date">Friday, 4 April</span>
+                        </div>
+                        <span class="t-blank"></span>
+                        <div class="t-menu-box">
+                            <div class="t-menu-item">
+                                <span class="t-num">1</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item"
+                                    >Track a habit for today</span
+                                >
+                            </div>
+                            <div class="t-menu-item">
+                                <span class="t-num">2</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item"
+                                    >View habits for today</span
+                                >
+                            </div>
+                            <div class="t-menu-item">
+                                <span class="t-num">3</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item"
+                                    >View habits for this week</span
+                                >
+                            </div>
+                            <div class="t-menu-item">
+                                <span class="t-num">4</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item"
+                                    >View habits for this month</span
+                                >
+                            </div>
+                            <div class="t-menu-item">
+                                <span class="t-num">5</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item"
+                                    >Generate visualization (HTML/PDF)</span
+                                >
+                            </div>
+                            <div class="t-menu-item">
+                                <span class="t-num">6</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item">Manage habits</span>
+                            </div>
+                            <div class="t-menu-item">
+                                <span class="t-num">7</span
+                                ><span class="t-dot">·</span
+                                ><span class="t-item">Exit</span>
+                            </div>
+                        </div>
+                        <div class="t-choose">
+                            <strong>▶ Choose</strong> — type 1–7, then Enter:
+                            <span class="t-cursor"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <section id="features">
+            <p class="section-label reveal">Features</p>
+            <h2 class="section-title reveal">Built for flow.</h2>
+            <p class="section-body reveal">
+                Log your habits and get on with your day. Use pyhabits for the
+                high-speed capture, then take your data elsewhere for deep
+                analysis.
+            </p>
+
+            <div class="features-grid reveal">
+                <div class="feature-card">
+                    <span class="feature-icon">✓</span>
+                    <div class="feature-name">Track in seconds</div>
+                    <div class="feature-desc">
+                        Pick a habit by number or name, mark it done, move on.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">☰</span>
+                    <div class="feature-name">Categories &amp; icons</div>
+                    <div class="feature-desc">
+                        Group habits by category, add optional icons, and attach
+                        measurements like "30 min".
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">◫</span>
+                    <div class="feature-name">Views</div>
+                    <div class="feature-desc">
+                        View daily, weekly, monthly logs. Daily logs for focus.
+                        Monthly logs for analyzing the big picture of how you're
+                        doing with your habits.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⌘</span>
+                    <div class="feature-name">Exports &amp; visualizations</div>
+                    <div class="feature-desc">
+                        Export as JSON, CSV, or Markdown. Generate a print-ready
+                        HTML/PDF annual habit log page.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⊘</span>
+                    <div class="feature-name">Archive, don't delete</div>
+                    <div class="feature-desc">
+                        Hide habits you've outgrown without losing their
+                        history. Your record stays intact.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">◈</span>
+                    <div class="feature-name">100% local &amp; private</div>
+                    <div class="feature-desc">
+                        Data lives in a plain
+                        <code
+                            style="
+                                font-family: var(--mono);
+                                font-size: 12px;
+                                color: var(--red);
+                            "
+                            >habits.json</code
+                        >
+                        file. No accounts, no sync, no telemetry.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how">
+            <p class="section-label reveal">How it works</p>
+            <h2 class="section-title reveal">Clone. Run. Done.</h2>
+            <p class="section-body reveal">pyhabits runs in your terminal.</p>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <div class="step-title">Clone the repo</div>
+
+                        <span class="step-code"
+                            >git clone
+                            https://github.com/annaozola/pyhabits</span
+                        >
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <div class="step-title">Install the one dependency</div>
+                        <div class="step-desc">
+                            Only
+                            <code
+                                style="
+                                    font-family: var(--mono);
+                                    font-size: 12px;
+                                    color: var(--red);
+                                "
+                                >pdfkit</code
+                            >
+                            is needed for Python. For PDF export, also install
+                            wkhtmltopdf — HTML export works without it.
+                        </div>
+                        <span class="step-code">pip install pdfkit</span>
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <div class="step-title">Run it</div>
+                        <div class="step-desc">
+                            Navigate to the folder and fire it up. Works on
+                            Windows, macOS, and Linux.
+                        </div>
+                        <span class="step-code">python pyhabits.py</span>
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <div class="step-title">Track your first habit</div>
+                        <div class="step-desc">
+                            Type
+                            <strong style="color: var(--text-2)">1</strong>
+                            right after opening the app to pick the
+                            <strong style="color: var(--text-2)"
+                                >track a habit for today</strong
+                            >
+                            option and start tracking your first habit.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA & EXPORTS -->
+        <section id="data">
+            <p class="section-label reveal">What to do with your data</p>
+            <h2 class="section-title reveal">
+                A starting point for your own projects.
+            </h2>
+            <p class="section-body reveal">
+                Your habits live in a plain JSON file. Take that file wherever
+                you want — there's nothing proprietary here.
+            </p>
+
+            <div class="data-grid reveal">
+                <div class="data-card">
+                    <div class="data-card-head">→ Obsidian / Logseq</div>
+                    <div class="data-card-body">
+                        Export as <strong>Markdown</strong> and drop files
+                        directly into your vault for a permanent, searchable
+                        record.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-head">→ Excel / Google Sheets</div>
+                    <div class="data-card-body">
+                        Import <strong>CSV or JSON</strong> to build your own
+                        long-term trend charts and analysis.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-head">
+                        → Print &amp; bullet journal
+                    </div>
+                    <div class="data-card-body">
+                        Generate a
+                        <strong>print-ready annual habit log page</strong>
+                        HTML/PDF page, print it out, and keep a physical record
+                        in your bullet journal or desk archive.
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-head">→ Jupyter / custom scripts</div>
+                    <div class="data-card-body">
+                        Open the raw <strong>habits.json</strong> in any Python
+                        script or notebook for deeper analysis.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTALL -->
+        <div class="install-section" id="install">
+            <section>
+                <div>
+                    <p class="section-label reveal">Requirements</p>
+                    <h2 class="section-title reveal">Python 3.8+</h2>
+                    <p class="section-body reveal" style="margin-bottom: 20px">
+                        That's the only real requirement. pdfkit covers PDF
+                        export; everything else is standard library.
+                    </p>
+                    <div class="badge-row reveal">
+                        <span class="badge badge-red">Python 3.8+</span>
+                        <span class="badge">pdfkit</span>
+                        <span class="badge">wkhtmltopdf (PDF only)</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="section-label reveal">Quick start</p>
+                    <div class="code-block reveal">
+                        <div class="code-line">
+                            <span class="code-prompt">$</span
+                            ><span class="code-text"
+                                >git clone
+                                https://github.com/annaozola/pyhabits</span
+                            >
+                        </div>
+                        <div class="code-line">
+                            <span class="code-prompt">$</span
+                            ><span class="code-text">cd pyhabits</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-prompt">$</span
+                            ><span class="code-text">pip install pdfkit</span>
+                        </div>
+                        <div class="code-line" style="margin-top: 4px">
+                            <span class="code-comment"
+                                ># optional: install wkhtmltopdf for PDF
+                                export</span
+                            >
+                        </div>
+                        <div class="code-line" style="margin-top: 4px">
+                            <span class="code-prompt">$</span
+                            ><span class="code-text">python pyhabits.py</span>
+                        </div>
+                    </div>
+                    <p
+                        style="
+                            font-size: 13px;
+                            color: var(--text-3);
+                            margin-top: 14px;
+                            font-family: var(--mono);
+                        "
+                    >
+                        Windows users: run
+                        <span style="color: var(--red-bright)"
+                            >.\pyhabits.py</span
+                        >
+                        in PowerShell.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <ul class="footer-links">
+                <li>
+                    <a
+                        href="https://github.com/annaozola/pyhabits"
+                        target="_blank"
+                        >GitHub</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://www.figma.com/community/file/1621657997368550374/pyhabits-design"
+                        target="_blank"
+                        >Figma design</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://github.com/annaozola/pyhabits/blob/main/LICENSE"
+                        target="_blank"
+                        >MIT license</a
+                    >
+                </li>
+            </ul>
+            <span class="footer-note"
+                >© 2026
+                <a
+                    href="https://github.com/annaozola"
+                    target="_blank"
+                    style="
+                        color: var(--text-2);
+                        text-decoration: none;
+                        transition: color 0.2s;
+                    "
+                    onmouseover="this.style.color = 'var(--text)'"
+                    onmouseout="this.style.color = 'var(--text-2)'"
+                    >Anna Ozola</a
+                ></span
+            >
+        </footer>
+
+        <script>
+            // Navbar scroll state
+            const nav = document.getElementById("navbar");
+            window.addEventListener("scroll", () => {
+                nav.classList.toggle("scrolled", window.scrollY > 20);
+            });
+
+            // Scroll reveal
+            const revealEls = document.querySelectorAll(".reveal");
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                        }
+                    });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+            );
+            revealEls.forEach((el) => observer.observe(el));
+
+            // Real-time terminal date
+            const dateEl = document.getElementById("current-date");
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            dateEl.textContent = new Date().toLocaleDateString('en-GB', options);
+        </script>
+    </body>
+</html>
