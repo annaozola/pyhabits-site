@@ -116,6 +116,13 @@ nav.scrolled {
     letter-spacing: 0.04em;
     text-decoration: none;
 }
+
+.nav-links-wrap {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
 .nav-links {
     display: flex;
     gap: 32px;

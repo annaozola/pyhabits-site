@@ -260,16 +260,19 @@
         <!-- NAV -->
         <nav id="navbar">
             <a href="#" class="nav-logo">pyhabits</a>
-            <ul class="nav-links">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#install">Install</a></li>
-            </ul>
-            <a
-                href="https://github.com/annaozola/pyhabits"
-                target="_blank"
-                class="nav-cta"
-                >git clone on GitHub</a
-            >
+            <div class="nav-links-wrap">
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#data">Data</a></li>
+                    <li><a href="#install">Install</a></li>
+                </ul>
+                <a
+                    href="https://github.com/annaozola/pyhabits"
+                    target="_blank"
+                    class="nav-cta"
+                    >git clone on GitHub</a
+                >
+            </div>
         </nav>
 
         <!-- HERO -->
@@ -288,7 +291,7 @@
                 >
                     Get it on GitHub
                 </a>
-                <a href="#features" class="btn-secondary">See features</a>
+                <!--<a href="#features" class="btn-secondary">View features</a>-->
             </div>
 
             <!-- TERMINAL -->
@@ -378,7 +381,7 @@
         <!-- FEATURES -->
         <section id="features">
             <p class="section-label reveal">Features</p>
-            <h2 class="section-title reveal">Built for flow.</h2>
+            <h2 class="section-title reveal">Built for flow</h2>
             <p class="section-body reveal">
                 Log your habits and get on with your day. Use pyhabits for the
                 high-speed capture, then take your data elsewhere for deep
@@ -445,78 +448,11 @@
             </div>
         </section>
 
-        <!-- HOW IT WORKS -->
-        <section id="how">
-            <p class="section-label reveal">How it works</p>
-            <h2 class="section-title reveal">Clone. Run. Done.</h2>
-            <p class="section-body reveal">pyhabits runs in your terminal.</p>
-
-            <div class="steps">
-                <div class="step reveal">
-                    <div class="step-num">01</div>
-                    <div class="step-content">
-                        <div class="step-title">Clone the repo</div>
-
-                        <span class="step-code"
-                            >git clone
-                            https://github.com/annaozola/pyhabits</span
-                        >
-                    </div>
-                </div>
-                <div class="step reveal">
-                    <div class="step-num">02</div>
-                    <div class="step-content">
-                        <div class="step-title">Install the one dependency</div>
-                        <div class="step-desc">
-                            Only
-                            <code
-                                style="
-                                    font-family: var(--mono);
-                                    font-size: 12px;
-                                    color: var(--red);
-                                "
-                                >pdfkit</code
-                            >
-                            is needed for Python. For PDF export, also install
-                            wkhtmltopdf — HTML export works without it.
-                        </div>
-                        <span class="step-code">pip install pdfkit</span>
-                    </div>
-                </div>
-                <div class="step reveal">
-                    <div class="step-num">03</div>
-                    <div class="step-content">
-                        <div class="step-title">Run it</div>
-                        <div class="step-desc">
-                            Navigate to the folder and fire it up. Works on
-                            Windows, macOS, and Linux.
-                        </div>
-                        <span class="step-code">python pyhabits.py</span>
-                    </div>
-                </div>
-                <div class="step reveal">
-                    <div class="step-num">04</div>
-                    <div class="step-content">
-                        <div class="step-title">Track your first habit</div>
-                        <div class="step-desc">
-                            Type
-                            <strong style="color: var(--text-2)">1</strong>
-                            right after opening the app to pick the
-                            <strong style="color: var(--text-2)"
-                                >track a habit for today</strong
-                            >
-                            option and start tracking your first habit.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- DATA & EXPORTS -->
         <section id="data">
             <p class="section-label reveal">What to do with your data</p>
             <h2 class="section-title reveal">
-                A starting point for your own projects.
+                A starting point for your own projects
             </h2>
             <p class="section-body reveal">
                 Your habits live in a plain JSON file. Take that file wherever
