@@ -326,42 +326,32 @@
                             <div class="t-menu-item">
                                 <span class="t-num">1</span
                                 ><span class="t-dot">·</span
-                                ><span class="t-item"
-                                    >Track a habit for today</span
-                                >
+                                ><span class="t-item">Track Habit</span>
                             </div>
                             <div class="t-menu-item">
                                 <span class="t-num">2</span
                                 ><span class="t-dot">·</span
-                                ><span class="t-item"
-                                    >View habits for today</span
-                                >
+                                ><span class="t-item">View Habits</span>
                             </div>
                             <div class="t-menu-item">
                                 <span class="t-num">3</span
                                 ><span class="t-dot">·</span
-                                ><span class="t-item"
-                                    >View habits for this week</span
-                                >
+                                ><span class="t-item">Generate Visualization</span>
                             </div>
                             <div class="t-menu-item">
                                 <span class="t-num">4</span
                                 ><span class="t-dot">·</span
-                                ><span class="t-item"
-                                    >View habits for this month</span
-                                >
+                                ><span class="t-item">Manage Habits</span>
                             </div>
                             <div class="t-menu-item">
                                 <span class="t-num">5</span
                                 ><span class="t-dot">·</span
-                                ><span class="t-item"
-                                    >Generate visualization (HTML/PDF)</span
-                                >
+                                ><span class="t-item">View Stats</span>
                             </div>
                             <div class="t-menu-item">
                                 <span class="t-num">6</span
                                 ><span class="t-dot">·</span
-                                ><span class="t-item">Manage habits</span>
+                                ><span class="t-item">Undo Habit</span>
                             </div>
                             <div class="t-menu-item">
                                 <span class="t-num">7</span
@@ -440,9 +430,17 @@
                                 font-size: 12px;
                                 color: var(--red);
                             "
-                            >habits.json</code
+                            >user/habits.json</code
                         >
                         file. No accounts, no sync, no telemetry.
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">∑</span>
+                    <div class="feature-name">Stats &amp; streaks</div>
+                    <div class="feature-desc">
+                        Track current and longest streaks, completion rates,
+                        and total counts per habit.
                     </div>
                 </div>
             </div>
@@ -503,13 +501,15 @@
                     <p class="section-label reveal">Requirements</p>
                     <h2 class="section-title reveal">Python 3.8+</h2>
                     <p class="section-body reveal" style="margin-bottom: 20px">
-                        That's the only real requirement. pdfkit covers PDF
-                        export; everything else is standard library.
+                        WeasyPrint handles PDF export. pyfiglet renders the
+                        terminal logo. Windows users need the GTK runtime for
+                        PDF support.
                     </p>
                     <div class="badge-row reveal">
                         <span class="badge badge-red">Python 3.8+</span>
-                        <span class="badge">pdfkit</span>
-                        <span class="badge">wkhtmltopdf (PDF only)</span>
+                        <span class="badge">pyfiglet</span>
+                        <span class="badge">WeasyPrint</span>
+                        <span class="badge">GTK runtime (Windows PDF)</span>
                     </div>
                 </div>
                 <div>
@@ -528,12 +528,11 @@
                         </div>
                         <div class="code-line">
                             <span class="code-prompt">$</span
-                            ><span class="code-text">pip install pdfkit</span>
+                            ><span class="code-text">pip install -r requirements.txt</span>
                         </div>
                         <div class="code-line" style="margin-top: 4px">
                             <span class="code-comment"
-                                ># optional: install wkhtmltopdf for PDF
-                                export</span
+                                ># Windows PDF: also install GTK runtime</span
                             >
                         </div>
                         <div class="code-line" style="margin-top: 4px">
